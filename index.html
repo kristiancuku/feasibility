@@ -339,7 +339,7 @@ function buildSheet(){
  $('#sheet').innerHTML=answers().map(([s,r])=>`<h4>${esc(s)}</h4><dl>${r.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`).join('');
  $('#wa').href='https://wa.me/971503796730?text='+encodeURIComponent(text());
 }
-const ENDPOINT='__ENDPOINT__';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxogFrcKNjg2YxRF1bGtw_Ox9cTlWhFJiDk77OmNxNUpFhpLdTRD1MjkWv_jXp4l4czxA/exec';
 $('#submit').addEventListener('click',async()=>{
  const b=$('#submit'),st=$('#status');
  if(!F('name')){st.textContent='Add your name in the first chapter before submitting';return}
