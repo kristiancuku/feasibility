@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investment Feasibility · Questionnaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, quiet, exact - a private advisory intake, not a marketing form
+   IDEA: the cover sheet of a bound feasibility study, filled in one page at a time
+   PICTURE: the form itself, with a ruled progress ledger of nine chapters
+   COLOUR and TYPE: white, ink #121212, red #e3120b accent, slate #2e6f8e, panels #e3ecf0; Source Serif 4 + Inter
+   LAYOUT: one calm column, 680px, sticky chapter ledger, review sheet at the end */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5b6470,#9fb0bb);--line:light-dark(#d9e1e6,#25343d);--panel:light-dark(#e3ecf0,#17252d);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb6d1);--field:light-dark(#ffffff,#0c1418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(5vw,16px) 64px}
+header{padding:28px 0 18px;border-bottom:2px solid var(--ink)}
+.tab{display:inline-block;background:var(--red);color:#fff;font:600 12px/1 Inter;padding:6px 10px;margin-bottom:14px}
+h1{font:600 clamp(30px,5vw,44px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.by{color:var(--mute);font-size:14px;margin:0}
+.by b{color:var(--ink);font-weight:600}
+.intro{font-size:16px;margin:16px 0 0;max-width:62ch}
+nav.ledger{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;padding:12px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+nav.ledger button{flex:1 0 auto;min-width:36px;height:30px;border:0;border-bottom:3px solid var(--line);background:none;color:var(--mute);font:500 12px Inter;cursor:pointer;padding:0 6px}
+nav.ledger button.on{border-color:var(--red);color:var(--ink)}
+nav.ledger button.done{border-color:var(--slate);color:var(--slate)}
+section.step{display:none;padding:26px 0 8px}
+section.step.on{display:block}
+h2{font:600 26px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 20px;font-size:15px}
+.q{margin:0 0 22px}
+.q>label,.q>.lab{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.q .hint{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=month],select,textarea{width:100%;font:16px Inter;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:11px 12px;min-height:44px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.opt:focus-within{outline:2px solid var(--slate);outline-offset:2px}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:11px 12px;cursor:pointer;min-height:44px}
+.opt input{margin:3px 0 0;accent-color:var(--red);width:18px;height:18px;flex:none}
+.opt small{display:block;color:var(--mute);font-size:13px}
+.opt:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 6%,transparent)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.unit{background:var(--panel);border-radius:8px;padding:14px;margin-bottom:12px}
+.unit h3{font:600 15px Inter;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.unit .row2{gap:10px}
+.unit label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.x{border:0;background:none;color:var(--mute);font:500 13px Inter;cursor:pointer;min-height:32px}
+.add{border:1px dashed var(--slate);background:none;color:var(--slate);font:600 14px Inter;border-radius:6px;padding:10px 14px;cursor:pointer;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--red)}
+.scale{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
+.nav{display:flex;justify-content:space-between;gap:12px;padding:20px 0 0;border-top:1px solid var(--line);margin-top:10px}
+.btn{font:600 15px Inter;border-radius:6px;padding:12px 20px;min-height:44px;cursor:pointer;border:1px solid var(--ink);background:none;color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.err{color:var(--red);font-size:13px;margin-top:6px;min-height:1em}
+.sheet{background:var(--panel);border-radius:8px;padding:18px;font-size:14px}
+.sheet dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 14px;margin:0}
+.sheet dt{color:var(--mute)}
+.sheet dd{margin:0}
+.sheet h4{font:600 14px Inter;margin:16px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.sheet h4:first-child{margin-top:0}
+.send{display:grid;gap:10px;margin-top:18px}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+.ok{color:var(--slate);font-size:14px;font-weight:600;min-height:1.2em}
+footer{border-top:2px solid var(--ink);margin-top:40px;padding-top:14px;color:var(--mute);font-size:13px}
+@media(max-width:600px){.sheet dl{grid-template-columns:1fr}.sheet dt{margin-top:6px}nav.ledger button{min-width:30px}}
+@media(prefers-reduced-motion:no-preference){section.step.on{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="tab">Investment Feasibility</span>
+<h1>Your property, every scenario considered</h1>
+<p class="by"><b>Kristian Cuku</b> · The Deal Architect</p>
+<p class="intro">Your answers shape a feasibility study built around your own goals: what you hold, where you are in the journey, and what you want it to do for you next. It takes about eight minutes. Nothing is shared with anyone else.</p>
+</header>
+
+<nav class="ledger" id="ledger" aria-label="Questionnaire chapters"></nav>
+
+<form id="f" novalidate>
+
+<section class="step" data-t="You">
+<h2>About you</h2>
+<p class="lede">So the study is addressed to you and reaches you the way you prefer.</p>
+<div class="q"><label for="name">Full name</label><input type="text" id="name" autocomplete="name"></div>
+<div class="row2">
+<div class="q"><label for="phone">WhatsApp number</label><input type="tel" id="phone" autocomplete="tel"></div>
+<div class="q"><label for="email">Email</label><input type="email" id="email" autocomplete="email"></div>
+</div>
+<div class="q"><label for="country">Country of residence<span class="hint">Rental income, tax and inheritance rules depend on it.</span></label><input type="text" id="country"></div>
+<div class="q"><span class="lab">Language for your study</span>
+<div class="opts two">
+<label class="opt"><input type="radio" name="lang" value="English" checked>English</label>
+<label class="opt"><input type="radio" name="lang" value="Albanian">Albanian</label>
+<label class="opt"><input type="radio" name="lang" value="Italian">Italian</label>
+</div></div>
+</section>
+
+<section class="step" data-t="Stage">
+<h2>Where you are in the journey</h2>
+<p class="lede">This decides which chapters your study contains. Everything before your current stage is left out.</p>
+<div class="q opts" id="stageOpts">
+<label class="opt"><input type="radio" name="stage" value="F0"><span>I am looking to invest<small>Choosing a property and deciding how to buy it</small></span></label>
+<label class="opt"><input type="radio" name="stage" value="F1"><span>I bought, it is under construction<small>Handover is still more than three months away</small></span></label>
+<label class="opt"><input type="radio" name="stage" value="F2"><span>Handover is in the next three months<small>Final payment, inspection, keys, first tenant</small></span></label>
+<label class="opt"><input type="radio" name="stage" value="F3"><span>I have the keys, it is not rented yet<small>Furnishing, letting and running costs</small></span></label>
+<label class="opt"><input type="radio" name="stage" value="F4"><span>My property is rented<small>Renewal, rent review and next moves</small></span></label>
+</div>
+<div class="err" id="e-stage"></div>
+</section>
+
+<section class="step" data-t="Plans" data-stages="F0">
+<h2>What you are looking for</h2>
+<p class="lede">The study will match these against units that are available today.</p>
+<div class="row2">
+<div class="q"><label for="budget">Budget (AED)<span class="hint">Including the 4% land department fee</span></label><input type="text" id="budget" inputmode="numeric"></div>
+<div class="q"><label for="ptype">Property type</label><select id="ptype"><option value="">Choose</option><option>Studio</option><option>1 bedroom</option><option>2 bedrooms</option><option>3 bedrooms or more</option><option>Villa or townhouse</option><option>Open to advice</option></select></div>
+</div>
+<div class="q"><label for="areas">Areas you have in mind<span class="hint">Or leave it open</span></label><input type="text" id="areas"></div>
+<div class="q"><span class="lab">How would you pay?</span>
+<div class="opts two">
+<label class="opt"><input type="radio" name="pay" value="Cash">Cash</label>
+<label class="opt"><input type="radio" name="pay" value="Developer payment plan">Developer payment plan</label>
+<label class="opt"><input type="radio" name="pay" value="Mortgage">Mortgage</label>
+<label class="opt"><input type="radio" name="pay" value="Not sure">Not sure yet</label>
+</div></div>
+<div class="q"><span class="lab">Do you also want a UAE residence visa through the property?</span>
+<div class="opts two">
+<label class="opt"><input type="radio" name="visa" value="Yes">Yes</label>
+<label class="opt"><input type="radio" name="visa" value="No">No</label>
+<label class="opt"><input type="radio" name="visa" value="Tell me more">Tell me more</label>
+</div></div>
+</section>
+
+<section class="step" data-t="Units" data-stages="F1 F2 F3 F4">
+<h2>Your units</h2>
+<p class="lede">One card per unit. Approximate figures are fine; the study states which numbers came from you.</p>
+<div class="q"><label for="project">Project</label><input type="text" id="project"></div>
+<div id="units"></div>
+<button type="button" class="add" id="addUnit">Add another unit</button>
+<div class="err" id="e-units"></div>
+</section>
+
+<section class="step" data-t="Handover" data-stages="F1 F2">
+<h2>Handover</h2>
+<p class="lede">The weeks around the keys decide much of your first year's return.</p>
+<div class="q"><label for="hdate">Expected handover<span class="hint">Month and year, as communicated by the developer</span></label><input type="month" id="hdate"></div>
+<div class="q"><span class="lab">What is due at handover?</span>
+<div class="opts">
+<label class="opt"><input type="radio" name="hpay" value="Fully paid">Already fully paid</label>
+<label class="opt"><input type="radio" name="hpay" value="Handover payment due">A handover payment is due</label>
+<label class="opt"><input type="radio" name="hpay" value="Post-handover plan">Instalments continue after handover</label>
+<label class="opt"><input type="radio" name="hpay" value="Not sure">I am not sure</label>
+</div></div>
+<div class="q"><span class="lab">Are the funds for the final payment ready?</span>
+<div class="opts two">
+<label class="opt"><input type="radio" name="funds" value="Ready">Ready</label>
+<label class="opt"><input type="radio" name="funds" value="Partly">Partly</label>
+<label class="opt"><input type="radio" name="funds" value="Need financing">I would need financing</label>
+<label class="opt"><input type="radio" name="funds" value="Not applicable">Not applicable</label>
+</div></div>
+<div class="q"><span class="lab">Independent snagging inspection before you accept the keys</span>
+<div class="opts two">
+<label class="opt"><input type="radio" name="snag" value="Yes">Yes, arrange it</label>
+<label class="opt"><input type="radio" name="snag" value="Advise me">Advise me</label>
+<label class="opt"><input type="radio" name="snag" value="No">No</label>
+</div></div>
+<div class="q"><span class="lab">Where would you like help?<span class="hint">Choose any</span></span>
+<div class="opts two">
+<label class="opt"><input type="checkbox" name="help" value="DEWA connection">DEWA connection</label>
+<label class="opt"><input type="checkbox" name="help" value="Service charges">Service charges</label>
+<label class="opt"><input type="checkbox" name="help" value="Title deed">Title deed</label>
+<label class="opt"><input type="checkbox" name="help" value="Handover documents review">Reviewing handover documents</label>
+</div></div>
+</section>
+
+<section class="step" data-t="Furnishing" data-stages="F1 F2 F3">
+<h2>Furnishing</h2>
+<p class="lede">Some developers include a furnishing package or voucher. If yours did, the study counts it; if not, it prices three levels for you.</p>
+<div class="q"><span class="lab">Where are you with furnishing?</span>
+<div class="opts">
+<label class="opt"><input type="radio" name="furn" value="Developer package or voucher"><span>Included by the developer<small>A package or a voucher</small></span></label>
+<label class="opt"><input type="radio" name="furn" value="Already bought"><span>I have already bought furniture</span></label>
+<label class="opt"><input type="radio" name="furn" value="Not yet"><span>Not yet<small>The study will price low, medium and high</small></span></label>
+<label class="opt"><input type="radio" name="furn" value="Unfurnished"><span>I plan to let it unfurnished</span></label>
+</div></div>
+<div class="row2">
+<div class="q"><label for="voucher">Voucher or package value (AED)<span class="hint">If included</span></label><input type="text" id="voucher" inputmode="numeric"></div>
+<div class="q"><label for="spent">Amount you spent (AED)<span class="hint">If already bought</span></label><input type="text" id="spent" inputmode="numeric"></div>
+</div>
+<div class="q"><label for="flevel">Level you would prefer</label><select id="flevel"><option value="">Advise me</option><option>Practical, durable</option><option>Premium</option><option>Luxury, designer</option></select></div>
+</section>
+
+<section class="step" data-t="Strategy" data-stages="F1 F2 F3 F4">
+<h2>What you want the property to do</h2>
+<p class="lede">You can choose a different route for each unit. The study compares them side by side.</p>
+<div class="q"><span class="lab">Main objective</span>
+<div class="opts two">
+<label class="opt"><input type="radio" name="goal" value="Steady income">Steady income</label>
+<label class="opt"><input type="radio" name="goal" value="Capital growth">Capital growth</label>
+<label class="opt"><input type="radio" name="goal" value="Sell and exit">Sell and take profit</label>
+<label class="opt"><input type="radio" name="goal" value="Mix">A mix</label>
+</div><div class="err" id="e-goal"></div></div>
+<div class="q"><span class="lab">Plan for each unit</span><div id="plans"></div></div>
+<div class="q"><span class="lab">For short-term letting, how involved do you want to be?</span>
+<div class="opts two">
+<label class="opt"><input type="radio" name="str" value="Fully managed">Fully managed</label>
+<label class="opt"><input type="radio" name="str" value="Partly">Partly involved</label>
+<label class="opt"><input type="radio" name="str" value="Myself">I manage it myself</label>
+<label class="opt"><input type="radio" name="str" value="Not relevant">Not relevant</label>
+</div></div>
+<div class="q"><span class="lab">For long-term letting, which lease length would you accept?<span class="hint">Longer leases cut agency fees, repainting and empty months</span></span>
+<div class="opts two">
+<label class="opt"><input type="radio" name="lease" value="1 year">1 year</label>
+<label class="opt"><input type="radio" name="lease" value="2 years">2 years</label>
+<label class="opt"><input type="radio" name="lease" value="3 to 4 years">3 to 4 years</label>
+<label class="opt"><input type="radio" name="lease" value="Advise me">Advise me</label>
+</div></div>
+<div class="q"><label for="cheques">Rent payments you would accept</label><select id="cheques"><option value="">Advise me</option><option>1 cheque</option><option>Up to 4 cheques</option><option>Up to 12 cheques</option></select></div>
+</section>
+
+<section class="step" data-t="Finance" data-stages="F0 F1 F2 F3 F4">
+<h2>Financing and the next move</h2>
+<p class="lede">Some investors borrow against a let property to buy the next one. The study shows whether that works for you, and at what level of risk.</p>
+<div class="q"><span class="lab">Would you consider a mortgage or equity release on these units to reinvest?</span>
+<div class="opts two">
+<label class="opt"><input type="radio" name="lev" value="Yes">Yes</label>
+<label class="opt"><input type="radio" name="lev" value="Maybe">Maybe, show me</label>
+<label class="opt"><input type="radio" name="lev" value="No">No</label>
+</div></div>
+<div class="q"><label for="ltv">Share of the value you would be comfortable borrowing</label><select id="ltv"><option value="">Advise me</option><option>Up to 30%</option><option>Up to 50%</option><option>Up to 60%</option></select></div>
+<div class="q"><label for="next">Next investment you are considering<span class="hint">Budget, area or type, in your own words</span></label><input type="text" id="next"></div>
+</section>
+
+<section class="step" data-t="Risk" data-stages="F0 F1 F2 F3 F4">
+<h2>Horizon and comfort with risk</h2>
+<p class="lede">There are no right answers. They set how cautious your scenarios are.</p>
+<div class="q"><label for="hold">How long do you plan to hold?</label><select id="hold"><option value="">Choose</option><option>Under 2 years</option><option>2 to 5 years</option><option>5 to 10 years</option><option>More than 10 years</option></select></div>
+<div class="q"><span class="lab">If rents in your area fell 15% for a year, you would</span>
+<div class="opts two">
+<label class="opt"><input type="radio" name="drop" value="Sell">Sell</label>
+<label class="opt"><input type="radio" name="drop" value="Hold">Hold and wait</label>
+<label class="opt"><input type="radio" name="drop" value="Buy more">See it as a chance to buy</label>
+</div></div>
+<div class="q"><label for="tilt">Income now or growth later</label><input type="range" id="tilt" min="1" max="5" step="1" value="3"><div class="scale"><span>Income now</span><span>Balanced</span><span>Growth later</span></div></div>
+<div class="q"><span class="lab">Might you need this money back within 12 months?</span>
+<div class="opts two">
+<label class="opt"><input type="radio" name="liq" value="Yes">Yes</label>
+<label class="opt"><input type="radio" name="liq" value="Possibly">Possibly</label>
+<label class="opt"><input type="radio" name="liq" value="No">No</label>
+</div></div>
+<div class="q"><label for="exp">Your property experience</label><select id="exp"><option value="">Choose</option><option>This is my first property</option><option>2 to 5 properties</option><option>More than 5 properties</option></select></div>
+<div class="q"><label for="worry">Anything that worries you, or that you want the study to answer</label><textarea id="worry"></textarea></div>
+</section>
+
+<section class="step" data-t="Review" data-stages="F0 F1 F2 F3 F4" id="review">
+<h2>Review and send</h2>
+<p class="lede">Check your answers, then submit. Kristian receives them directly and prepares your feasibility study.</p>
+<div class="sheet" id="sheet"></div>
+<div class="send">
+<button type="button" class="btn red" id="submit">Submit to Kristian</button>
+<div class="ok" id="status" aria-live="polite"></div>
+</div>
+<p class="note">Prefer another way? <a href="#" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a> to +971 50 379 6730, or <button type="button" class="x" id="copy" style="padding:0;text-decoration:underline">copy your answers</button> and email them to mail@kristiancuku.com.</p>
+<div class="ok" id="copied" aria-live="polite"></div>
+</section>
+
+<div class="nav">
+<button type="button" class="btn" id="back">Back</button>
+<button type="button" class="btn main" id="fwd">Continue</button>
+</div>
+</form>
+
+<footer>Kristian Cuku · The Deal Architect · Dubai. Your answers stay between you and Kristian and are used only to prepare your study.</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const steps=$$('section.step'),ledger=$('#ledger');
+let cur=0,units=[{no:'',beds:'',size:'',price:'',paid:'',plan:''}];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=n=>{const e=$$(`[name="${n}"]:checked`);return e.map(x=>x.value).join(', ')};
+const stage=()=>val('stage');
+const visible=()=>steps.filter(s=>!s.dataset.stages||!stage()||s.dataset.stages.split(' ').includes(stage()));
+const planOpts=['Long-term rent','Short-term rent','Sell','Own use','Undecided'];
+function renderUnits(){
+ $('#units').innerHTML=units.map((u,i)=>`<div class="unit"><h3>Unit ${i+1}${units.length>1?`<button type="button" class="x" data-del="${i}">Remove</button>`:''}</h3>
+ <div class="row2"><div><label for="u${i}no">Unit number</label><input type="text" id="u${i}no" data-k="no" data-i="${i}" value="${esc(u.no)}"></div>
+ <div><label for="u${i}beds">Bedrooms</label><select id="u${i}beds" data-k="beds" data-i="${i}">${['','Studio','1','2','3','4+'].map(b=>`<option ${u.beds===b?'selected':''} value="${b}">${b||'Choose'}</option>`).join('')}</select></div>
+ <div><label for="u${i}size">Size (sq ft)</label><input type="text" inputmode="decimal" id="u${i}size" data-k="size" data-i="${i}" value="${esc(u.size)}"></div>
+ <div><label for="u${i}price">Purchase price (AED)</label><input type="text" inputmode="numeric" id="u${i}price" data-k="price" data-i="${i}" value="${esc(u.price)}"></div>
+ <div><label for="u${i}paid">Paid so far (%)</label><input type="text" inputmode="decimal" id="u${i}paid" data-k="paid" data-i="${i}" value="${esc(u.paid)}"></div></div></div>`).join('');
+ $('#plans').innerHTML=units.map((u,i)=>`<div class="q" style="margin-bottom:12px"><label for="p${i}" style="font-weight:500;font-size:14px">Unit ${esc(u.no)||i+1}</label><select id="p${i}" data-k="plan" data-i="${i}"><option value="">Choose</option>${planOpts.map(p=>`<option ${u.plan===p?'selected':''}>${p}</option>`).join('')}</select></div>`).join('');
+}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){units[t.dataset.i][t.dataset.k]=t.value;if(t.dataset.k==='no'){const l=$(`label[for="p${t.dataset.i}"]`);if(l)l.textContent='Unit '+(t.value||+t.dataset.i+1)}}save()});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k)units[t.dataset.i][t.dataset.k]=t.value;if(t.name==='stage'){$('#e-stage').textContent='';draw()}save()});
+document.addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){units.splice(+d,1);renderUnits();save()}});
+$('#addUnit').addEventListener('click',()=>{units.push({no:'',beds:'',size:'',price:'',paid:'',plan:''});renderUnits();save()});
+function draw(){
+ const vis=visible();if(cur>=vis.length)cur=vis.length-1;
+ steps.forEach(s=>s.classList.toggle('on',s===vis[cur]));
+ ledger.innerHTML=vis.map((s,i)=>`<button type="button" data-go="${i}" class="${i===cur?'on':i<cur?'done':''}" aria-label="${esc(s.dataset.t)}">${esc(s.dataset.t)}</button>`).join('');
+ $('#back').style.visibility=cur?'visible':'hidden';
+ $('#fwd').style.display=vis[cur].id==='review'?'none':'';
+ if(vis[cur].id==='review')buildSheet();
+}
+ledger.addEventListener('click',e=>{const g=e.target.dataset.go;if(g!==undefined&&(+g<=cur||check())){cur=+g;draw();scrollTo({top:0})}});
+function check(){
+ const s=visible()[cur];
+ if(s.dataset.t==='Stage'&&!stage()){$('#e-stage').textContent='Choose the stage that fits you best';return false}
+ if(s.dataset.t==='Units'&&!units.some(u=>u.no.trim())){$('#e-units').textContent='Add at least one unit number';return false}
+ $('#e-units').textContent='';return true;
+}
+$('#fwd').addEventListener('click',()=>{if(!check())return;cur++;draw();scrollTo({top:0})});
+$('#back').addEventListener('click',()=>{cur=Math.max(0,cur-1);draw();scrollTo({top:0})});
+const F=id=>{const e=$('#'+id);return e?e.value.trim():''};
+function answers(){
+ const st=stage(),vs=visible().map(s=>s.dataset.t),A=[];
+ const add=(sec,rows)=>{const r=rows.filter(x=>x[1]);if(r.length)A.push([sec,r])};
+ add('About you',[['Name',F('name')],['WhatsApp',F('phone')],['Email',F('email')],['Country',F('country')],['Study language',val('lang')]]);
+ add('Stage',[['Stage',{F0:'F0 Looking to invest',F1:'F1 Under construction',F2:'F2 Handover within 3 months',F3:'F3 Keys, not rented',F4:'F4 Rented'}[st]]]);
+ if(vs.includes('Plans'))add('Looking for',[['Budget AED',F('budget')],['Type',F('ptype')],['Areas',F('areas')],['Payment',val('pay')],['Residence visa',val('visa')]]);
+ if(vs.includes('Units')){add('Project',[['Project',F('project')]]);units.forEach((u,i)=>add('Unit '+(u.no||i+1),[['Bedrooms',u.beds],['Size sq ft',u.size],['Price AED',u.price],['Paid %',u.paid],['Plan',u.plan]]))}
+ if(vs.includes('Handover'))add('Handover',[['Expected',F('hdate')],['Due at handover',val('hpay')],['Funds',val('funds')],['Snagging inspection',val('snag')],['Help with',val('help')]]);
+ if(vs.includes('Furnishing'))add('Furnishing',[['Status',val('furn')],['Voucher AED',F('voucher')],['Spent AED',F('spent')],['Preferred level',F('flevel')]]);
+ if(vs.includes('Strategy'))add('Strategy',[['Objective',val('goal')],['Short-term involvement',val('str')],['Lease length',val('lease')],['Cheques',F('cheques')]]);
+ add('Financing',[['Mortgage or equity release',val('lev')],['Comfortable borrowing',F('ltv')],['Next investment',F('next')]]);
+ add('Risk',[['Holding period',F('hold')],['If rents fell 15%',val('drop')],['Income vs growth (1-5)',F('tilt')],['Money back within 12 months',val('liq')],['Experience',F('exp')],['Questions',F('worry')]]);
+ return A;
+}
+function text(){return 'INVESTMENT FEASIBILITY - QUESTIONNAIRE\n'+answers().map(([s,r])=>'\n['+s+']\n'+r.map(([k,v])=>k+': '+v).join('\n')).join('\n')}
+function buildSheet(){
+ $('#sheet').innerHTML=answers().map(([s,r])=>`<h4>${esc(s)}</h4><dl>${r.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`).join('');
+ $('#wa').href='https://wa.me/971503796730?text='+encodeURIComponent(text());
+}
+const ENDPOINT='__ENDPOINT__';
+$('#submit').addEventListener('click',async()=>{
+ const b=$('#submit'),st=$('#status');
+ if(!F('name')){st.textContent='Add your name in the first chapter before submitting';return}
+ b.disabled=true;st.textContent='Sending...';
+ const payload={name:F('name'),phone:F('phone'),email:F('email'),country:F('country'),stage:stage(),project:F('project'),
+  units:units.filter(u=>u.no||u.beds).map(u=>[u.no,u.beds&&u.beds+'BR',u.size&&u.size+' sqft',u.plan].filter(Boolean).join(' ')).join(' | '),
+  goal:val('goal'),text:text(),answers:answers()};
+ try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+  st.textContent='Thank you. Your answers reached Kristian; your feasibility study is now being prepared.';b.textContent='Submitted';
+  try{localStorage.removeItem('kc-feas')}catch(e){}
+ }catch(e){b.disabled=false;st.textContent='Could not send. Check your connection and try again, or use WhatsApp below.'}
+});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());$('#copied').textContent='Answers copied'}catch(e){$('#copied').textContent='Copy is not available here; use the WhatsApp button'}});
+function save(){try{const d={units};$$('input,select,textarea').forEach(e=>{if(e.dataset.k)return;if(e.type==='radio'||e.type==='checkbox'){if(e.checked)(d[e.name]=d[e.name]||[]).push(e.value)}else if(e.id)d[e.id]=e.value});localStorage.setItem('kc-feas',JSON.stringify(d))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('kc-feas')||'null');if(!d)return;if(Array.isArray(d.units)&&d.units.length)units=d.units;$$('input,select,textarea').forEach(e=>{if(e.dataset.k)return;if(e.type==='radio'||e.type==='checkbox'){e.checked=(d[e.name]||[]).includes(e.value)}else if(e.id&&d[e.id]!==undefined)e.value=d[e.id]})}catch(e){}}
+load();renderUnits();draw();
+}
+</script>
+</body>
+</html>
