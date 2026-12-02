@@ -401,11 +401,12 @@ try{const q=new URLSearchParams(location.search),l=q.get('l'),s=q.get('st');
  if(l&&LMAP[l]){LANG=l;ui.value=l;try{localStorage.setItem('kc-ui',l)}catch(e){}if(!langTouched)$('#lang').value=LMAP[l]}
  if(s&&!stage()){const r=$$('[name="stage"]').find(x=>x.value===s);if(r)r.checked=true}
  [['pt','ptype'],['ar','areas']].forEach(([k,id])=>{const v=q.get(k),e=$('#'+id);if(v&&e&&!e.value){if(e.tagName==='SELECT'){const o=[...e.options].find(o=>o.value===v||o.textContent===v);if(o)e.value=o.value}else e.value=v.slice(0,120)}});
+ const hn=/^#n=/.test(location.hash)?decodeURIComponent(location.hash.slice(3)).replace(/[<>]/g,'').slice(0,80):'';if(hn){if(!$('#name').value)$('#name').value=hn;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
  let c=q.get('c');try{if(c)localStorage.setItem('kc-ref',c);else c=localStorage.getItem('kc-ref')}catch(e){}
  if(c&&/^[A-Za-z0-9-]{1,20}$/.test(c)){const K='Kristian already has your contact details. Your name is enough.';
   Object.assign(I18N.sq,{[K]:'Kristiani i ka tashmë kontaktet tuaja. Mjafton emri juaj.'});Object.assign(I18N.it,{[K]:'Kristian ha già i suoi contatti. Basta il suo nome.'});if(I18N.de)Object.assign(I18N.de,{[K]:'Kristian hat Ihre Kontaktdaten bereits. Ihr Name genügt.'});
   const ph=$('#phone'),row=ph.closest('.row2');if(!ph.value)ph.value='CRM '+c;if(row&&ph.value==='CRM '+c){row.style.display='none';const n=document.createElement('p');n.className='lede';n.textContent=K;row.after(n)}}
- if(l||s||c)save()}catch(e){}
+ if(l||s||c||hn)save()}catch(e){}
 renderUnits();draw();
 }
 </script>
