@@ -397,6 +397,11 @@ $('#lang').addEventListener('change',()=>{langTouched=true;try{localStorage.setI
 ui.addEventListener('change',()=>{LANG=ui.value;try{localStorage.setItem('kc-ui',LANG)}catch(e){}if(!langTouched){$('#lang').value=LMAP[LANG];save()}renderUnits();draw()});
 const _r=renderUnits;renderUnits=function(){_r();applyLang()};
 const _d=draw;draw=function(){_d();applyLang()};
+try{const q=new URLSearchParams(location.search),l=q.get('l'),s=q.get('st');
+ if(l&&LMAP[l]){LANG=l;ui.value=l;try{localStorage.setItem('kc-ui',l)}catch(e){}if(!langTouched)$('#lang').value=LMAP[l]}
+ if(s&&!stage()){const r=$$('[name="stage"]').find(x=>x.value===s);if(r)r.checked=true}
+ [['pt','ptype'],['ar','areas']].forEach(([k,id])=>{const v=q.get(k),e=$('#'+id);if(v&&e&&!e.value){if(e.tagName==='SELECT'){const o=[...e.options].find(o=>o.value===v||o.textContent===v);if(o)e.value=o.value}else e.value=v.slice(0,120)}});
+ if(l||s)save()}catch(e){}
 renderUnits();draw();
 }
 </script>
