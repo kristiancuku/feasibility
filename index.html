@@ -401,6 +401,10 @@ try{const q=new URLSearchParams(location.search),l=q.get('l'),s=q.get('st');
  if(l&&LMAP[l]){LANG=l;ui.value=l;try{localStorage.setItem('kc-ui',l)}catch(e){}if(!langTouched)$('#lang').value=LMAP[l]}
  if(s&&!stage()){const r=$$('[name="stage"]').find(x=>x.value===s);if(r)r.checked=true}
  [['pt','ptype'],['ar','areas']].forEach(([k,id])=>{const v=q.get(k),e=$('#'+id);if(v&&e&&!e.value){if(e.tagName==='SELECT'){const o=[...e.options].find(o=>o.value===v||o.textContent===v);if(o)e.value=o.value}else e.value=v.slice(0,120)}});
+ // Kristian's CRM can prefill the project and the units the questionnaire is for: ?pj=<project>&u=<no~beds,no~beds>
+ const pj=(q.get('pj')||'').replace(/[<>]/g,'').slice(0,120),uu=q.get('u');
+ if(pj&&!$('#project').value)$('#project').value=pj;
+ if(uu&&!units.some(x=>(x.no||'').trim())){const B={S:'Studio','1':'1','2':'2','3':'3','4':'4+'};const nu=uu.split(',').slice(0,12).map(v=>{const f=v.split('~');return {no:(f[0]||'').replace(/[<>]/g,'').trim().slice(0,60),beds:B[f[1]]||'',size:'',price:'',paid:'',plan:'',target:'',when:''}}).filter(x=>x.no);if(nu.length)units=nu}
  const hp=new URLSearchParams(/^#n=/.test(location.hash)?location.hash.slice(1):''),cl=v=>(v||'').replace(/[<>]/g,'').slice(0,80),hn=cl(hp.get('n')),hc=cl(hp.get('co'));
  if(hn){if(!$('#name').value)$('#name').value=hn;if(hc&&!$('#country').value)$('#country').value=hc;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
  let c=q.get('c');try{if(c)localStorage.setItem('kc-ref',c);else c=localStorage.getItem('kc-ref')}catch(e){}
@@ -408,7 +412,7 @@ try{const q=new URLSearchParams(location.search),l=q.get('l'),s=q.get('st');
   const K=$('#name').value?K2:'Kristian already has your contact details. Your name is enough.';
   Object.assign(I18N.sq,{['Kristian already has your contact details. Your name is enough.']:'Kristiani i ka tashmë kontaktet tuaja. Mjafton emri juaj.'});Object.assign(I18N.it,{['Kristian already has your contact details. Your name is enough.']:'Kristian ha già i suoi contatti. Basta il suo nome.'});if(I18N.de)Object.assign(I18N.de,{['Kristian already has your contact details. Your name is enough.']:'Kristian hat Ihre Kontaktdaten bereits. Ihr Name genügt.'});
   const ph=$('#phone'),row=ph.closest('.row2');if(!ph.value)ph.value='CRM '+c;if(row&&ph.value==='CRM '+c){row.style.display='none';const n=document.createElement('p');n.className='lede';n.textContent=K;row.after(n)}}
- if(l||s||c||hn)save()}catch(e){}
+ if(l||s||c||hn||pj||uu)save()}catch(e){}
 renderUnits();draw();
 }
 </script>
